@@ -1,0 +1,377 @@
+/* style.css */
+:root {
+    --bg-dark: #0f172a;
+    --card-bg: #1e293b;
+    --accent: #6366f1;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Navigation Bar Styling */
+.navbar {
+    background: #1e293b;
+    height: 70px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-bottom: 1px solid #334155;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #6366f1;
+    margin-right: 40px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #94a3b8;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #6366f1;
+}
+
+/* Right Side (User & Logout) */
+.nav-right {
+    margin-left: auto; /* Pushes this section to the right */
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-name {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.logout-btn {
+    color: #f87171;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1px solid #f87171;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #f87171;
+    color: white;
+}
+
+/* Main Content Wrapper Adjustments */
+.content-wrapper {
+    margin-top: 90px; /* Space for the navbar */
+    padding: 0 40px 40px 40px; /* Generous padding on sides */
+    width: 100%;
+    box-sizing: border-box;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* Ensure all cards in the grid are the same height */
+.grid {
+    display: grid;
+    /* This creates 4 equal columns on large screens */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 30px; /* Even spacing between cards */
+    width: 100%;
+}
+
+/* Responsive fix: If screen gets smaller, drop to 2 or 1 column */
+@media (max-width: 1200px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .grid { grid-template-columns: 1fr; }
+}
+
+.lesson-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    
+    /* Smooth transition for all properties */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+}
+/* Hover State: Card lifts and glows */
+.lesson-card:hover {
+    transform: translateY(-10px); /* Lifts the card up */
+    border-color: #6366f1; /* Border changes to your accent purple */
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.2); /* Soft purple glow */
+}
+
+/* Fix the Image/Header area height */
+.card-img {
+    height: 200px; /* Adjusted height for better GIF visibility */
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: transform 0.5s ease; /* Smooth zoom timing */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.lesson-card:hover .card-img {
+    background: rgba(99, 102, 241, 0.1); /* Slight tint change on hover */
+}
+.card-img::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.4); /* Subtle dark tint */
+    transition: background 0.3s ease;
+}
+.card-img span {
+    position: relative;
+    z-index: 1; /* Puts text above the overlay */
+    color: white;
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+/* Fix the Body area */
+.card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-body h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+    min-height: 2.4em; /* Ensures titles with 1 or 2 lines don't shift text */
+    color: #f1f5f9; /* Off-white for a clean, professional look */
+    font-weight: 700;
+}
+
+.card-body p {
+    flex-grow: 1; /* Pushes the button to the bottom */
+    margin-bottom: 25px;
+    color: #cbd5e1; /* Significantly brighter gray than current dark gray */
+    line-height: 1.6;
+}
+
+.btn-start {
+    align-self: flex-start;
+    padding: 10px 22px;
+    background: #6366f1;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+.btn-start:hover {
+    background: #4f46e5;
+    padding-left: 30px; /* "Slide" effect on the text */
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+.logout-btn { color: #f87171; text-decoration: none; font-size: 0.9rem; }
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.lesson-card:hover {
+    transform: translateY(-10px); /* Card lifts up */
+    box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2); /* Purple brand glow */
+    border-color: #6366f1;
+}
+
+.lesson-card:hover .card-img {
+    transform: scale(1.1); /* Subtle zoom into the GIF */
+}
+
+.lesson-card:hover .card-img::after {
+    background: rgba(15, 23, 42, 0.1); /* Clears the tint on hover to show the GIF clearly */
+}
+
+/* Staggered delay (Card 1 pops up, then Card 2, etc.) */
+.lesson-card:nth-child(1) { animation-delay: 0.1s; }
+.lesson-card:nth-child(2) { animation-delay: 0.2s; }
+.lesson-card:nth-child(3) { animation-delay: 0.3s; }
+.lesson-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Overview Box Styling */
+.overview-box {
+    background: rgba(99, 102, 241, 0.05);
+    border-left: 4px solid #6366f1;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 50px;
+    width: 100%; /* Spans the full width of the wrapper */
+    box-sizing: border-box;
+}
+
+.overview-box h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    color: #6366f1;
+    margin-bottom: 15px;
+}
+
+.overview-box p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.overview-box strong {
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.viewer-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column; /* Allows content to stack vertically */
+    background: #0f172a; /* Match your website bg */
+    padding: 20px;
+    align-items: center; 
+    overflow-y: auto; /* CRITICAL: Enables scrolling for the trigger */
+}
+
+.pdf-frame {
+    width: 90%;
+    min-height: 80vh; /* Set a minimum height for the PDF */
+    border: 1px solid #334155;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    flex-shrink: 0; /* Prevents the PDF from squishing */
+}
+
+.back-nav {
+    background: #1e293b;
+    padding: 15px 40px;
+    border-bottom: 1px solid #334155;
+    display: flex;
+    align-items: center;
+}
+
+.close-btn {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 5px 15px;
+    border: 1px solid #334155;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    background: #f87171;
+    color: white;
+    border-color: #f87171;
+}
+
+/* Activity Button Styles */
+.activity-trigger-zone {
+    text-align: center;
+    padding: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+}
+
+.activity-trigger-zone.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.btn-activity {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #10b981;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    .back-nav {
+        padding: 10px 15px; /* Smaller header for more screen space */
+    }
+    
+    .viewer-container {
+        padding: 10px; /* Reduce outer gaps */
+    }
+
+    .pdf-frame {
+        width: 100%; /* Take up full width on phones */
+        min-height: 70vh; /* Adjust height for mobile aspect ratios */
+    }
+
+    .btn-activity {
+        width: 90%; /* Make the button easier to tap on mobile */
+        padding: 12px;
+    }
+}
+.intro-box p {
+    color: #e2e8f0; /* Brightest gray for introductory reading */
+    font-size: 1.05rem;
+}
+
+/* Brightening the highlighted terms like "line, shape, proportion..." */
+.intro-box p strong, .intro-box p b {
+    color: #818cf8; /* Light purple to match your brand theme */
+}
+
